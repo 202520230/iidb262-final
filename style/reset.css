@@ -65,6 +65,9 @@ a:not([class]) {
 
 /* Make images easier to work with */
 img,
+iframe,
+audio,
+svg,
 picture {
   max-width: 100%;
   display: block;
