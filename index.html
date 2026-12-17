@@ -4,10 +4,376 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>[IIDB262] 박지현 202520230</title>
+    <meta
+      name="description"
+      content="Plastic Planet — Can We Ever Break Free? 바다와 일상에 남겨진 플라스틱의 흔적을 바라보는 가상 사진전."
+    />
     <link rel="stylesheet" href="./style/reset.css" />
     <link rel="stylesheet" href="./style/style.css" />
+    <script src="./script/toggle.js" defer></script>
   </head>
+
   <body>
-    여기에 포스터내용 넣으세요
+    <a class="skip" href="#exhibition">전시 내용으로 이동</a>
+
+    <main>
+      <!-- 메인 포스터 -->
+      <section class="section hero" aria-labelledby="poster-title">
+        <div class="wrapper">
+          <header class="meta">
+            <span>ENVIRONMENTAL PHOTOGRAPHY EXHIBITION</span>
+            <a href="#visit"> 2026.12.18 · 상명대학교 디자인대학 갤러리 </a>
+          </header>
+
+          <div class="grid poster-grid">
+            <h1 id="poster-title">
+              <span>PLASTIC</span>
+              <span>PLANET<span class="period">.</span></span>
+            </h1>
+
+            <figure class="hero-photo">
+              <img
+                src="./images/hero.webp"
+                alt="어두운 바닷속에 떠 있는 흰 비닐봉지"
+                fetchpriority="high"
+                width="1536"
+                height="2048"
+              />
+              <figcaption>OUT OF SIGHT. STILL HERE.</figcaption>
+            </figure>
+
+            <div class="hero-sub">
+              <p class="eyebrow">플라스틱 행성</p>
+              <h2>Can We Ever<br />Break Free?</h2>
+              <p>우리가 버린 것은,<br />어디로 가는가.</p>
+            </div>
+
+            <div class="hero-bottom">
+              <span>2026<br /><strong>12.18</strong></span>
+              <p>잠깐의 편리함.<br />끝나지 않은 흔적.</p>
+              <a class="text-link" href="#exhibition">
+                수면 아래의 이야기 보기
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 전시 소개 -->
+      <section
+        class="section intro"
+        id="exhibition"
+        aria-labelledby="intro-title"
+      >
+        <div class="wrapper grid intro-grid">
+          <p class="eyebrow reveal">BEYOND THE SURFACE</p>
+
+          <h2 id="intro-title" class="reveal">
+            사라진 게 아니다.<br />
+            <span>보이지 않을 뿐.</span>
+          </h2>
+
+          <div class="prose flow reveal">
+            <p>
+              편리함을 위해 사용한 플라스틱은 우리의 손을 떠난 뒤에도 남아
+              있습니다. 물결 아래로, 해안의 틈으로, 우리가 미처 보지 못한 풍경
+              속으로.
+            </p>
+            <p>
+              Plastic Planet은 바다에 떠다니는 비닐과 병, 해안에 밀려온 쓰레기,
+              한곳에 쌓인 플라스틱을 바라봅니다. 하나의 물건이 거대한 풍경의
+              일부가 된 장면들을 통해, 버린다는 행위의 끝을 다시 질문합니다.
+            </p>
+          </div>
+
+          <figure class="intro-detail reveal">
+            <img
+              src="./images/bottle.webp"
+              alt="수면 가까이 떠 있는 파란 뚜껑의 플라스틱 병"
+              loading="lazy"
+            />
+            <figcaption>손을 떠난 뒤에도, 이야기는 계속된다.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 마우스·클릭 사진 전환 -->
+      <section class="section encounter" aria-labelledby="encounter-title">
+        <div class="wrapper">
+          <div class="section-head reveal">
+            <div>
+              <p class="eyebrow">LOOK A LITTLE CLOSER</p>
+              <h2 id="encounter-title">
+                물결 너머,<br /><span>남겨진 것들.</span>
+              </h2>
+            </div>
+            <p>
+              사진에 마우스를 올리거나 눌러 보세요.<br />
+              서로 다른 곳에 남겨진 흔적이 이어집니다.
+            </p>
+          </div>
+
+          <div class="grid diptych">
+            <button
+              class="swap reveal"
+              type="button"
+              aria-pressed="false"
+              aria-label="수면에 떠 있는 병과 쌓인 플라스틱 사진 전환"
+            >
+              <span class="image-stack">
+                <img
+                  src="./images/surface.webp"
+                  alt="어두운 물결 사이에 홀로 떠 있는 페트병"
+                  loading="lazy"
+                />
+                <img
+                  class="alternate"
+                  src="./images/waste.webp"
+                  alt="한곳에 쌓인 수많은 플라스틱 생활용품"
+                  loading="lazy"
+                />
+              </span>
+              <span class="swap-caption">
+                <span>ONE OBJECT / COUNTLESS TRACES</span>
+                <span class="swap-status">다른 모습 보기 +</span>
+              </span>
+            </button>
+
+            <button
+              class="swap reveal"
+              type="button"
+              aria-pressed="false"
+              aria-label="바닷속 비닐과 물가에 쌓인 쓰레기 사진 전환"
+            >
+              <span class="image-stack">
+                <img
+                  src="./images/bag.webp"
+                  alt="푸른 바닷속에 펼쳐진 투명한 비닐"
+                  loading="lazy"
+                />
+                <img
+                  class="alternate"
+                  src="./images/shore.webp"
+                  alt="물가의 돌 사이에 쌓인 플라스틱 병과 비닐"
+                  loading="lazy"
+                />
+              </span>
+              <span class="swap-caption">
+                <span>BELOW THE SURFACE / ALONG THE SHORE</span>
+                <span class="swap-status">다른 모습 보기 +</span>
+              </span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 스크롤 사진·문구 전환 -->
+      <section class="scroll-story" aria-labelledby="story-title">
+        <div class="story-stage">
+          <img
+            src="./images/ocean-mix.webp"
+            alt="물고기와 비닐, 포장재가 함께 떠 있는 바닷속"
+            class="story-image"
+          />
+          <div class="story-shade"></div>
+
+          <div class="story-overlay wrapper">
+            <p class="eyebrow">WHAT WE LEAVE BEHIND</p>
+            <h2 id="story-title">버린 순간,<br />끝난 줄 알았다.</h2>
+            <p class="story-caption">
+              우리가 쓰던 물건이 다른 생명의 풍경에 남는다.
+            </p>
+            <div class="story-progress" aria-hidden="true">
+              <span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="story-steps">
+          <div
+            class="story-step"
+            data-image="ocean-mix"
+            data-title="버린 순간,|끝난 줄 알았다."
+            data-caption="우리가 쓰던 물건이 다른 생명의 풍경에 남는다."
+          >
+            <span class="sr-only">
+              물고기와 비닐, 포장재가 함께 떠 있는 바닷속
+            </span>
+          </div>
+
+          <div
+            class="story-step"
+            data-image="ocean-ribbons"
+            data-title="우리의 일상이,|바다에 남았다."
+            data-caption="익숙한 포장과 물건들. 있어야 할 곳을 떠난 흔적."
+          >
+            <span class="sr-only">
+              수면 아래 떠 있는 포장재와 길게 늘어진 쓰레기
+            </span>
+          </div>
+
+          <div
+            class="story-step"
+            data-image="fragment"
+            data-title="작아져도,|없어지는 건 아니다."
+            data-caption="형태가 달라진 뒤에도, 다시 바라보아야 할 것들."
+          >
+            <span class="sr-only"> 자루 안에 모인 작은 플라스틱 조각 </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 비대칭 사진 격자 -->
+      <section class="section archive" aria-labelledby="archive-title">
+        <div class="wrapper">
+          <div class="section-head reveal">
+            <div>
+              <p class="eyebrow">FRAGMENTS OF OUR PLANET</p>
+              <h2 id="archive-title">남겨진<br /><span>장면들.</span></h2>
+            </div>
+            <p>
+              떠다니고, 밀려오고, 쌓이는 것들.<br />
+              우리가 만든 풍경을 천천히 들여다봅니다.
+            </p>
+          </div>
+
+          <div class="grid collage">
+            <figure class="tile tile-large reveal">
+              <img
+                src="./images/nets.webp"
+                alt="어망과 부표 주변에 모인 여러 플라스틱 용기"
+                loading="lazy"
+              />
+              <figcaption>TRACES ALONG THE WATER.</figcaption>
+            </figure>
+
+            <p class="collage-type reveal">NOT<br /><span>AWAY.</span></p>
+
+            <figure class="tile tile-small reveal">
+              <img
+                src="./images/landfill.webp"
+                alt="숲 앞에 넓게 쌓인 폐기물과 플라스틱"
+                loading="lazy"
+              />
+              <figcaption>OUT OF SIGHT IS NOT GONE.</figcaption>
+            </figure>
+
+            <figure class="tile tile-wide reveal">
+              <img
+                src="./images/waterway.webp"
+                alt="쓰레기로 덮인 물가를 걸어가는 개"
+                loading="lazy"
+              />
+              <figcaption>WHO LIVES WITH WHAT WE LEAVE?</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- 전시 정보·참여 작가 -->
+      <section class="section closing" id="visit" aria-labelledby="visit-title">
+        <div class="wrapper">
+          <p class="eyebrow reveal">PLASTIC PLANET · PHOTOGRAPHY EXHIBITION</p>
+
+          <h2 id="visit-title" class="reveal">
+            Can We Ever<br /><span>Break Free?</span>
+          </h2>
+
+          <div class="grid visit-grid reveal">
+            <p class="closing-copy">
+              우리가 바꿀 수 있는 풍경은<br />
+              지금, 여기에서 시작됩니다.
+            </p>
+
+            <dl>
+              <div>
+                <dt>DATE</dt>
+                <dd>
+                  <time datetime="2026-12-18">2026.12.18</time>
+                </dd>
+              </div>
+              <div>
+                <dt>VENUE</dt>
+                <dd>상명대학교 디자인대학 갤러리</dd>
+              </div>
+              <div>
+                <dt>DIRECTOR</dt>
+                <dd lang="en">PARK JI HYEON</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="artists-block reveal">
+            <div class="artists-heading">
+              <p class="eyebrow">EXHIBITING ARTISTS</p>
+              <h3>참여 작가</h3>
+            </div>
+
+            <ul class="artists-list" role="list" lang="en">
+              <li>KWON YE SEO</li>
+              <li>KIM DA EL</li>
+              <li>KIM MIN JI</li>
+              <li>KIM YE DAM</li>
+              <li>KIM JU YOUNG</li>
+              <li>KIM TAE HEE</li>
+              <li>NA YEON WOO</li>
+              <li>NAM YU RIM</li>
+              <li>RYU SEOL HEE</li>
+              <li>MYUNG JI YOUNG</li>
+              <li>PARK SEO YEON</li>
+              <li>PARK SEO JIN</li>
+              <li>PARK YU MIN</li>
+              <li>LEE SU JIN</li>
+              <li>LEE YOUNG MIN</li>
+              <li>LEE HYE IN</li>
+              <li>LEE HYE IN</li>
+              <li>IM SOL MIN</li>
+              <li>JUNG DA EUN</li>
+              <li>JUNG MIN KYUNG</li>
+              <li>JUNG SEO YOON</li>
+              <li>JUNG JI NA</li>
+              <li>JUNG HEE AH</li>
+              <li>CHO MIN GYU</li>
+              <li>CHO SEONG RIM</li>
+              <li>HAN DA HYUN</li>
+              <li>HWANG SO MIN</li>
+              <li>HWANG SU YOUNG</li>
+            </ul>
+          </div>
+
+          <footer class="footer">
+            <div class="logos">
+              <img
+                class="university-symbol"
+                src="./images/university.webp"
+                alt="상명대학교"
+                loading="lazy"
+              />
+              <img
+                class="department-symbol"
+                src="./images/cd.webp"
+                alt="커뮤니케이션디자인전공"
+                loading="lazy"
+              />
+            </div>
+
+            <a class="text-link" href="#poster-title">처음으로</a>
+          </footer>
+
+          <details class="credits">
+            <summary>사진 크레딧</summary>
+            <p>
+              사용자 제공 Pexels·Unsplash 사진. 원본 파일명에 표기된 촬영자:
+              Naja Bertolt Jensen, Engin Akyurt, Stijn Dijkstra, Rui Stenio,
+              Mutecevvil, Furkan, Infonautica, Harry Ho.
+            </p>
+          </details>
+
+          <p class="concept-note">CONCEPT EXHIBITION · 가상 전시</p>
+        </div>
+      </section>
+    </main>
+
+    <div class="bubble-transition" aria-hidden="true"></div>
   </body>
 </html>

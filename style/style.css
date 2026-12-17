@@ -1,11 +1,1178 @@
+/* ========================================
+   기본 설정
+   ======================================== */
+
 *,
-*::before *::after {
+*::before,
+*::after {
+  box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
+:root {
+  color-scheme: dark;
+
+  --bg: #080d12;
+  --panel: #101b23;
+  --ink: #edf1ef;
+  --muted: #a9b8c0;
+  --yellow: #f1e747;
+  --line: #34434c;
+
+  --gutter: clamp(1.25rem, 4vw, 5rem);
+  --gap: clamp(0.8rem, 1.7vw, 2rem);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  word-break: keep-all;
   margin: 0;
-  background-color: brown;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Arial, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 6px;
+}
+
+a:active {
+  opacity: 0.65;
+}
+
+img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+}
+
+.wrapper {
+  width: 100%;
+  max-width: 110rem;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  padding-block: clamp(4rem, 9vw, 10rem);
+}
+
+.grid {
+  display: grid;
+  gap: var(--gap);
+}
+
+.grid > * {
+  min-width: 0;
+}
+
+.flow > * + * {
+  margin-block-start: 1.4em;
+}
+
+.eyebrow {
+  color: var(--yellow);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+}
+
+h2 span {
+  color: var(--yellow);
+}
+
+.skip {
+  position: fixed;
+  top: 0;
+  left: 1rem;
+  z-index: 100;
+  padding: 1rem;
+  background: var(--yellow);
+  color: var(--bg);
+  transform: translateY(-150%);
+}
+
+.skip:focus {
+  transform: none;
+}
+
+.text-link {
+  display: inline-block;
+  padding-block: 0.6rem;
+  border-bottom: 1px solid var(--yellow);
+  font-size: 0.875rem;
+  text-decoration: none;
+  transition: color 250ms ease;
+}
+
+.text-link:hover {
+  color: var(--yellow);
+}
+
+figcaption {
+  margin-top: 0.8rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+/* ========================================
+   메인 포스터: 12열
+   ======================================== */
+
+.hero {
+  padding-block: 1.5rem 3rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.875rem;
+}
+
+.meta > span {
+  letter-spacing: 0.08em;
+}
+
+.meta a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.meta a:hover {
+  color: var(--yellow);
+}
+
+.poster-grid {
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: auto auto auto;
+  padding-top: 2.25rem;
+}
+
+.hero h1 {
+  grid-column: 1 / 11;
+  grid-row: 1 / 3;
+  z-index: 2;
+  align-self: start;
+  font-size: clamp(4rem, 13.5vw, 14rem);
+  font-weight: 900;
+  line-height: 0.79;
+  letter-spacing: -0.075em;
+  pointer-events: none;
+}
+
+.hero h1 > span {
+  display: block;
+}
+
+.hero h1 > span + span {
+  margin-top: 0.12em;
+  color: var(--yellow);
+}
+
+.period {
+  color: var(--ink);
+}
+
+.hero-photo {
+  position: relative;
+  grid-column: 6 / -1;
+  grid-row: 2 / 4;
+  margin-top: clamp(-3rem, -3vw, -1rem);
+}
+
+.hero-photo img {
+  aspect-ratio: 1.12;
+  object-fit: cover;
+  object-position: 50% 62%;
+}
+
+.hero-photo figcaption {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  writing-mode: vertical-rl;
+}
+
+.hero-sub {
+  grid-column: 1 / 6;
+  grid-row: 3;
+  padding-block: 2rem 3rem;
+}
+
+.hero-sub h2 {
+  margin-top: 1rem;
+  font-size: clamp(2rem, 3.7vw, 4.6rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.hero-sub > p:last-child {
+  margin-top: 2rem;
+  color: var(--muted);
+  font-size: 1.125rem;
+  line-height: 1.7;
+}
+
+.hero-bottom {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 1.5rem;
+  padding-top: 1.5rem;
+}
+
+.hero-bottom > span {
+  font-size: 0.875rem;
+  line-height: 1;
+}
+
+.hero-bottom strong {
+  font-size: clamp(2.5rem, 5vw, 5rem);
+  letter-spacing: -0.06em;
+}
+
+.hero-bottom p {
+  color: var(--muted);
+}
+
+/* ========================================
+   전시 소개
+   ======================================== */
+
+.intro-grid {
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  row-gap: 2.5rem;
+}
+
+.intro .eyebrow {
+  grid-column: 1 / -1;
+}
+
+.intro h2 {
+  grid-column: 1 / 9;
+  font-size: clamp(2.4rem, 5.8vw, 7rem);
+  line-height: 1.14;
+  letter-spacing: -0.06em;
+}
+
+.prose {
+  grid-column: 2 / 7;
+  align-self: center;
+  max-width: 42ch;
+  color: var(--muted);
+  font-size: clamp(1rem, 1.3vw, 1.25rem);
+  line-height: 1.85;
+}
+
+.intro-detail {
+  grid-column: 9 / -1;
+  grid-row: 2 / 4;
+  padding-top: 3rem;
+}
+
+.intro-detail img {
+  aspect-ratio: 0.7;
+  object-fit: cover;
+}
+
+/* ========================================
+   마우스·클릭 사진 전환
+   ======================================== */
+
+.encounter {
+  background: var(--panel);
+}
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 2rem;
+  margin-bottom: 3rem;
+}
+
+.section-head h2 {
+  margin-top: 1.25rem;
+  font-size: clamp(2.5rem, 5.8vw, 6.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.055em;
+}
+
+.section-head > p {
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+.diptych {
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: start;
+}
+
+.swap {
+  grid-column: 1 / 8;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  text-align: left;
+}
+
+.swap:nth-child(2) {
+  grid-column: 9 / -1;
+  margin-top: 8rem;
+}
+
+.image-stack {
+  display: grid;
+  overflow: hidden;
+}
+
+.image-stack img {
+  grid-area: 1 / 1;
+  height: 100%;
+  aspect-ratio: 1.12;
+  object-fit: cover;
+  transition:
+    opacity 650ms ease,
+    transform 900ms ease;
+}
+
+.swap:nth-child(2) img {
+  aspect-ratio: 0.8;
+}
+
+.alternate {
+  opacity: 0;
+}
+
+.swap.selected .alternate {
+  opacity: 1;
+}
+
+.swap.selected .image-stack img {
+  transform: scale(1.035);
+}
+
+.swap-caption {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.03em;
+}
+
+.swap-status {
+  color: var(--yellow);
+}
+
+@media (hover: hover) {
+  .swap:hover .alternate {
+    opacity: 1;
+  }
+
+  .swap:hover .image-stack img {
+    transform: scale(1.035);
+  }
+}
+
+/* ========================================
+   스크롤 사진·문구 전환
+   ======================================== */
+
+.scroll-story {
+  position: relative;
+}
+
+.story-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.story-image,
+.story-shade {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.story-image {
+  object-position: center;
+  transform: scale(1.03);
+}
+
+.story-shade {
+  background:
+    linear-gradient(90deg, rgba(1, 9, 16, 0.82), rgba(1, 9, 16, 0.15)),
+    linear-gradient(0deg, rgba(1, 9, 16, 0.5), transparent);
+}
+
+.story-overlay {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: start;
+  height: 100%;
+}
+
+.story-overlay h2 {
+  max-width: 13em;
+  margin-top: 2rem;
+  font-size: clamp(2.5rem, 6.7vw, 8rem);
+  line-height: 1.13;
+  letter-spacing: -0.06em;
+}
+
+.story-caption {
+  max-width: 35ch;
+  margin-top: 2rem;
+  font-size: 1.125rem;
+  line-height: 1.7;
+}
+
+.story-progress {
+  width: 100%;
+  height: 2px;
+  margin-top: 4rem;
+  background: #ffffff40;
+}
+
+.story-progress span {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: var(--yellow);
+}
+
+.story-steps {
+  position: relative;
+  margin-top: -100vh;
+  margin-top: -100svh;
+  pointer-events: none;
+}
+
+.story-step {
+  min-height: 105vh;
+  min-height: 105svh;
+}
+
+/* ========================================
+   비대칭 사진 격자
+   ======================================== */
+
+.collage {
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: start;
+  row-gap: 3rem;
+}
+
+.tile {
+  overflow: hidden;
+}
+
+.tile img {
+  object-fit: cover;
+  transition: transform 700ms ease;
+}
+
+.tile:hover img {
+  transform: scale(1.025);
+}
+
+.tile-large {
+  grid-column: 1 / 6;
+  grid-row: 1 / 3;
+}
+
+.tile-large img {
+  aspect-ratio: 0.67;
+}
+
+.collage-type {
+  grid-column: 6 / -1;
+  grid-row: 1;
+  padding-top: 0.1em;
+  font-size: clamp(4rem, 10vw, 12rem);
+  font-weight: 900;
+  line-height: 0.85;
+  letter-spacing: -0.07em;
+}
+
+.collage-type span {
+  color: var(--yellow);
+}
+
+.tile-small {
+  grid-column: 8 / 12;
+  grid-row: 2;
+}
+
+.tile-small img {
+  aspect-ratio: 0.8;
+}
+
+.tile-wide {
+  grid-column: 3 / 10;
+  grid-row: 3;
+  margin-top: 1rem;
+}
+
+.tile-wide img {
+  aspect-ratio: 1.7;
+}
+
+/* ========================================
+   전시 정보·참여 작가
+   ======================================== */
+
+.closing {
+  background: #122b3b;
+}
+
+.closing h2 {
+  margin-top: 2rem;
+  font-size: clamp(2.9rem, 8.5vw, 10rem);
+  line-height: 0.99;
+  letter-spacing: -0.065em;
+}
+
+.visit-grid {
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  margin-top: 4rem;
+  padding-top: 2rem;
+  border-top: 1px solid #6a818e;
+}
+
+.closing-copy {
+  grid-column: 1 / 7;
+  font-size: clamp(1.3rem, 2.3vw, 2.5rem);
+  line-height: 1.5;
+}
+
+.visit-grid dl {
+  grid-column: 8 / -1;
+}
+
+.visit-grid dl > div {
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: 1rem;
+  padding-bottom: 1.3rem;
+}
+
+.visit-grid dt {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.visit-grid dd,
+.visit-grid time {
+  min-width: 0;
+  margin: 0;
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: normal;
+}
+
+.artists-block {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+  gap: clamp(2rem, 4vw, 5rem);
+  margin-top: clamp(3rem, 6vw, 7rem);
+  padding-top: 2rem;
+  border-top: 1px solid #6a818e;
+}
+
+.artists-heading h3 {
+  margin-top: 0.8rem;
+  font-size: clamp(1.25rem, 2vw, 2rem);
+  font-weight: 500;
+}
+
+.artists-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.1rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.artists-list li {
+  min-width: 0;
+  color: var(--ink);
+  font-size: clamp(0.875rem, 1vw, 1rem);
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.025em;
+  word-break: normal;
+}
+
+/* ========================================
+   하단 로고·크레딧
+   ======================================== */
+
+.footer {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2rem;
+  margin-top: 4rem;
+  padding-top: 2rem;
+  border-top: 1px solid #6a818e;
+}
+
+.logos {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  max-width: 100%;
+}
+
+.logos img {
+  display: block;
+  flex: 0 0 auto;
+  width: auto;
+  max-width: none;
+  height: clamp(3rem, 4vw, 3.5rem);
+  object-fit: contain;
+}
+
+.credits {
+  margin-top: 2rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.credits summary {
+  width: fit-content;
+  cursor: pointer;
+}
+
+.credits p {
+  max-width: 80ch;
+  margin-top: 1rem;
+}
+
+.concept-note {
+  margin-top: 1.5rem;
+  color: var(--muted);
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+}
+
+/* ========================================
+   접근성·스크롤 등장 효과
+   ======================================== */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.reveal.ready {
+  opacity: 0;
+  transform: translateY(1.5rem);
+  transition:
+    opacity 800ms ease,
+    transform 800ms ease;
+}
+
+.reveal.ready.visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ========================================
+   태블릿: 1024px 이하, 8열
+   ======================================== */
+
+@media (max-width: 64rem) {
+  .meta {
+    flex-direction: column;
+    align-items: start;
+    gap: 0.5rem;
+  }
+
+  .poster-grid,
+  .intro-grid,
+  .diptych,
+  .collage,
+  .visit-grid {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+
+  .hero h1 {
+    grid-column: 1 / -1;
+    font-size: 14vw;
+  }
+
+  .hero-photo {
+    grid-column: 4 / -1;
+  }
+
+  .hero-sub {
+    grid-column: 1 / 4;
+  }
+
+  .hero-sub h2 {
+    font-size: clamp(1.8rem, 3.8vw, 3rem);
+  }
+
+  .intro h2 {
+    grid-column: 1 / 7;
+  }
+
+  .prose {
+    grid-column: 1 / 5;
+  }
+
+  .intro-detail {
+    grid-column: 6 / -1;
+  }
+
+  .section-head {
+    align-items: start;
+  }
+
+  .swap {
+    grid-column: 1 / 6;
+  }
+
+  .swap:nth-child(2) {
+    grid-column: 6 / -1;
+    margin-top: 6rem;
+  }
+
+  .tile-large {
+    grid-column: 1 / 5;
+  }
+
+  .collage-type {
+    grid-column: 5 / -1;
+    font-size: 10vw;
+  }
+
+  .tile-small {
+    grid-column: 6 / -1;
+  }
+
+  .tile-wide {
+    grid-column: 2 / 8;
+  }
+
+  .closing-copy {
+    grid-column: 1 / 5;
+  }
+
+  .visit-grid dl {
+    grid-column: 5 / -1;
+  }
+
+  .artists-block {
+    grid-template-columns: 1fr;
+  }
+
+  .artists-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .footer {
+    flex-wrap: wrap;
+  }
+}
+
+/* ========================================
+   모바일: 640px 이하, 4열
+   ======================================== */
+
+@media (max-width: 40rem) {
+  .section {
+    padding-block: 4rem;
+  }
+
+  .hero {
+    padding-block: 1rem 2rem;
+  }
+
+  .meta {
+    font-size: 0.75rem;
+  }
+
+  .meta a {
+    line-height: 1.6;
+  }
+
+  .poster-grid,
+  .intro-grid,
+  .diptych,
+  .collage,
+  .visit-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .poster-grid {
+    padding-top: 2rem;
+    row-gap: 1.5rem;
+  }
+
+  .hero h1 {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    font-size: 15.6vw;
+    line-height: 0.85;
+  }
+
+  .hero-photo {
+    grid-column: 2 / -1;
+    grid-row: 2;
+    margin-top: 0;
+  }
+
+  .hero-photo img {
+    aspect-ratio: 0.78;
+  }
+
+  .hero-photo figcaption {
+    right: 0.5rem;
+    bottom: 0.75rem;
+    font-size: 0.65rem;
+  }
+
+  .hero-sub {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    padding: 0;
+  }
+
+  .hero-sub h2 {
+    font-size: 2.5rem;
+  }
+
+  .hero-sub > p:last-child {
+    margin-top: 1.25rem;
+  }
+
+  .hero-bottom {
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .hero-bottom .text-link {
+    margin-top: 0.5rem;
+  }
+
+  .hero-bottom p {
+    font-size: 0.875rem;
+  }
+
+  .intro h2,
+  .intro .eyebrow,
+  .prose {
+    grid-column: 1 / -1;
+  }
+
+  .intro-detail {
+    grid-column: 2 / -1;
+    grid-row: auto;
+    padding: 0;
+  }
+
+  .intro-detail img {
+    aspect-ratio: 1.15;
+  }
+
+  .section-head {
+    display: block;
+  }
+
+  .section-head > p {
+    margin-top: 1.5rem;
+    font-size: 0.875rem;
+  }
+
+  .swap {
+    grid-column: 1 / -1;
+  }
+
+  .swap:nth-child(2) {
+    grid-column: 2 / -1;
+    margin-top: 1.5rem;
+  }
+
+  .swap-caption {
+    font-size: 0.75rem;
+  }
+
+  .story-overlay h2 {
+    font-size: clamp(2.3rem, 9vw, 4rem);
+  }
+
+  .story-caption {
+    font-size: 1rem;
+  }
+
+  .story-shade {
+    background: linear-gradient(90deg, #010910b8, #01091038);
+  }
+
+  .tile-large {
+    grid-column: 1 / 4;
+    grid-row: 1;
+  }
+
+  .tile-large img {
+    aspect-ratio: 0.85;
+  }
+
+  .collage-type {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    font-size: 20vw;
+  }
+
+  .tile-small {
+    grid-column: 2 / -1;
+    grid-row: 3;
+  }
+
+  .tile-small img {
+    aspect-ratio: 1;
+  }
+
+  .tile-wide {
+    grid-column: 1 / -1;
+    grid-row: 4;
+  }
+
+  .closing h2 {
+    font-size: clamp(2.5rem, 10vw, 4rem);
+  }
+
+  .closing-copy,
+  .visit-grid dl {
+    grid-column: 1 / -1;
+  }
+
+  .visit-grid {
+    margin-top: 2rem;
+  }
+
+  .visit-grid dl {
+    margin-top: 1.5rem;
+  }
+
+  .artists-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .artists-list li {
+    font-size: 0.875rem;
+  }
+}
+
+/* ========================================
+   큰 화면: 첫 포스터를 한 화면에 맞추기
+   ======================================== */
+
+@media (min-width: 64.001rem) and (min-height: 48rem) {
+  .hero {
+    height: 100svh;
+    padding-block: clamp(1rem, 2.2svh, 1.75rem);
+  }
+
+  .hero > .wrapper {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+  }
+
+  .hero .meta {
+    flex: 0 0 auto;
+    padding-bottom: 1rem;
+  }
+
+  .hero .poster-grid {
+    flex: 1;
+    min-height: 0;
+    padding-top: clamp(1.5rem, 3svh, 2.5rem);
+    grid-template-rows:
+      minmax(0, 1fr)
+      minmax(0, 1fr)
+      minmax(0, 1fr)
+      auto;
+    row-gap: clamp(0.75rem, 1.8svh, 1.5rem);
+  }
+
+  .hero h1 {
+    grid-column: 1 / 11;
+    grid-row: 1 / 3;
+    font-size: min(12.5vw, 22svh, 13rem);
+    line-height: 0.82;
+  }
+
+  .hero-photo {
+    grid-column: 6 / -1;
+    grid-row: 2 / 4;
+    min-height: 0;
+    height: 100%;
+    margin-top: 0;
+  }
+
+  .hero-photo img {
+    height: 100%;
+    aspect-ratio: auto;
+    object-fit: cover;
+    object-position: 50% 65%;
+  }
+
+  .hero-sub {
+    grid-column: 1 / 6;
+    grid-row: 3;
+    align-self: end;
+    padding: 0;
+  }
+
+  .hero-sub h2 {
+    margin-top: 0.65rem;
+    font-size: min(3.5vw, 5.5svh, 4rem);
+    line-height: 1.02;
+  }
+
+  .hero-sub > p:last-child {
+    margin-top: clamp(0.65rem, 1.6svh, 1.25rem);
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  .hero-bottom {
+    grid-row: 4;
+    align-items: center;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .hero-bottom strong {
+    font-size: clamp(2rem, 5svh, 3.5rem);
+  }
+
+  .hero-bottom p {
+    font-size: 0.875rem;
+  }
+}
+
+/* ========================================
+   첫 화면 전환용 물방울
+   ======================================== */
+
+.bubble-transition {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.transition-bubble {
+  position: absolute;
+  bottom: -9rem;
+  left: var(--bubble-left);
+  width: var(--bubble-size);
+  height: var(--bubble-size);
+  border: 1px solid rgba(190, 231, 246, 0.55);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 30% 25%,
+    rgba(255, 255, 255, 0.65) 0%,
+    rgba(211, 245, 255, 0.12) 13%,
+    rgba(78, 160, 192, 0.04) 48%,
+    rgba(161, 222, 244, 0.22) 85%,
+    rgba(221, 249, 255, 0.45) 100%
+  );
+  box-shadow:
+    inset 0 0 0.8rem rgba(193, 238, 255, 0.12),
+    0 0 0.8rem rgba(107, 190, 226, 0.08);
+  opacity: 0;
+}
+
+/* ========================================
+   모션 줄이기 설정
+   ======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .reveal.ready {
+    opacity: 1;
+    transform: none;
+  }
+
+  .story-image {
+    transform: none;
+  }
+
+  .bubble-transition {
+    display: none;
+  }
 }
